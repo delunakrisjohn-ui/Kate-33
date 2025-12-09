@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tinood bitaw ni
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+    }
+    .bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      z-index: -1;
+    }
+    .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+    .message {
+      max-width: 400px;
+      margin-bottom: 20px;
+    }
+    .message h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-in-out forwards;
+    }
+    .message p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-in-out forwards;
+      animation-delay: 1s;
+    }
+    /* Button styling */
+    .btn {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      color: #fff;
+      background-color: #ff3366;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-in-out forwards;
+      animation-delay: 2s;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .btn:hover {
+      background-color: #e62e5c;
+      transform: scale(1.05);
+    }
+    .btn:active {
+      background-color: #cc2951;
+      transform: scale(0.98);
+    }
+    /* Hidden message to show after click */
+    .after-click-msg {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .after-click-msg.visible {
+      opacity: 1;
+    }
+    /* small devices */
+    @media (max-width: 480px) {
+      .message h1 {
+        font-size: 2rem;
+      }
+      .message p {
+        font-size: 1rem;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+      .after-click-msg {
+        font-size: 1rem;
+      }
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 5s infinite ease-in;
+      opacity: 0.7;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1) rotate(45deg);
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-300px) scale(0.5) rotate(45deg);
+        opacity: 0;
+      }
+    }
+    
+    
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+
+  <div class="container">
+    <div class="message">
+      <h1>Missu ba dapat bisan way kita?:> </h1>
+      <p>From: KJ DELULU</p>
+    </div>
+    <button class="btn" id="reconnectBtn">Tuploka di mag ino-a!💌</button>
+
+    <!-- Hidden message div -->
+     <div class="con">
+    <div class="after-click-msg" id="clickMsg">
+      Hi, kate! isog maldita oo tanan morag naay saltik ka storya 
+      piro bisan ingan gorata pirmi kit nansa ana man jud nang life 
+      if you feel like no ones supporting you alwys remember naa si 
+      <em><b>lord oi ayaw sig ino-a tas ako pod mag saba saba sa imong kinabuhi 
+      lisud podddddddddddd</b></em> ako na jud ni HAHAHAHH amping ka pirmi puhon makita 
+      ra ni lord nga gi kapoy ka tas gusto siya nga malipay nasab ka (naa rako HAHAHHA) chrr ra
+      basta kay ayaw kalimot there was once a kj nga nag sinamok sa imo, gi gamitan na jud og pagka
+      tech guy powers oi HJAHAHHAHAh lablab ka pirmi bisan isog kayka HHAHAHAH sig panghagad sumbagay
+      mag bible verse unta ko piro morag common naman kaayu sa imo kay daghan bayay naka gusto nimo
+      nga mga church guy piro akong ika sulti is that you are special in your own way
+      and never forget that. Amping pirmi dae
+
+    </div>
+    </div>
+  </div>
+
+  <!-- Hearts floating -->
+  <script>
+    // Create floating hearts
+    const numHearts = 30;
+    for (let i = 0; i < numHearts; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.bottom = Math.random() * 20 + 'px';
+      const size = 10 + Math.random() * 20;
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(heart);
+    }
+
+    // Button click behavior
+    const btn = document.getElementById('reconnectBtn');
+    const msgDiv = document.getElementById('clickMsg');
+
+    btn.addEventListener('click', () => {
+      // Add class to make the message visible
+      msgDiv.classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>
+
